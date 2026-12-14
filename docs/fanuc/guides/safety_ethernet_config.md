@@ -1,4 +1,4 @@
-# Configurazione Safety Ethernet/IP
+<img width="735" height="768" alt="image" src="https://github.com/user-attachments/assets/32844dda-32c8-4875-852a-e9fa50f0dff3" /># Configurazione Safety Ethernet/IP
 
 PLC funge da Ethernet/IP SCANNER (Master), il robot funge da Ethernet/IP ADAPTER (Slave).
 
@@ -71,20 +71,22 @@ Se si era selezionato Time FIXED, basterà inserire il codice, altrimenti con AC
 
 
 ## 7. Tipi di segnali DCS
-### CSI e CSO
+### CSI e CSO (CIP Safety Input e CIP Safety Output)
+Segnali scambiati con la rete EtherNet/IP Safety:
 - CSI: usati per i segnali safety in ingresso al robot
 - CSO: usati per i segnali safety in uscita dal robot
 
-### SSO
+### SSO (Safe System Output)
 N.B.: la funzione di arresto associata si attiva quando SSO=OFF.
+Comandi al sistema:
 - SSO[1]:C_SVOFF (richiesta Servo OFF controllata) sarebbe SS1
 - SSO[2]:C_FENCE (funzione Fence)
 - SSO[3]:C_EXEMG (arresto di emergenza esterno) sarebbe SS0
 - SSO[4]:C_SVDISC (Servo Disconnect)
 - SSO[5]:C_NTED (funzione relativa al dispositivo di abilitazione)
 
-### SSI
-Informazioni safety interne al robot:
+### SSI (Safe System Input)
+Informazioni safety interne al robot dello stato del sistema:
 - SSI[3] Stato della catena di emergenza
 - SSI[6] Stato emergenza pannello/Teach Pendant
 - SSI[7] AUTO
@@ -144,8 +146,7 @@ USOC CSO[3] SSI[10] Stato potenza servo
 
 
 # Configurazione Safety Ethernet/IP lato PLC Rockwell Automation
-1. Nel Logix Designer, creare New Module dalla sezione dei moduli EtherNet.
-2. Select Module Type: cercare "FANUC Robot" nel catalogo, selezionare il modulo R30iB Plus e premere Create.
+Capitolo 11.2.3.1 GuardLofix safety PLC example using AOP. (Dual Check Safety - Operator's Manual [B-83184EN_14].pdf)
 
 
 
