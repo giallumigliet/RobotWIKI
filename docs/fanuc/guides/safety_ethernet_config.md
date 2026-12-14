@@ -1,4 +1,4 @@
-<img width="735" height="768" alt="image" src="https://github.com/user-attachments/assets/32844dda-32c8-4875-852a-e9fa50f0dff3" /># Configurazione Safety Ethernet/IP
+# Configurazione Safety Ethernet/IP
 
 PLC funge da Ethernet/IP SCANNER (Master), il robot funge da Ethernet/IP ADAPTER (Slave).
 
