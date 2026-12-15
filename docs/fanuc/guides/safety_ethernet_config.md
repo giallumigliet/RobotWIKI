@@ -79,20 +79,34 @@ Segnali scambiati con la rete EtherNet/IP Safety:
 ### SSO (Safe System Output)
 N.B.: la funzione di arresto associata si attiva quando SSO=OFF.
 Comandi al sistema:
-- SSO[1]:C_SVOFF (richiesta Servo OFF controllata) sarebbe SS1
-- SSO[2]:C_FENCE (funzione Fence)
-- SSO[3]:C_EXEMG (arresto di emergenza esterno) sarebbe SS0
-- SSO[4]:C_SVDISC (Servo Disconnect)
-- SSO[5]:C_NTED (funzione relativa al dispositivo di abilitazione)
+| Segnale | Nome | Funzione quando OFF | Allarme |
+|---|---|---|---|
+| SSO[1] | C_SVOFF | Decelerazione, arresto e disattivazione servo | SRVO-406 |
+| SSO[2] | C_FENCE | Arresto e disattivazione servo in modalità AUTO | SRVO-407 |
+| SSO[3] | C_EXEMG | Arresto immediato e disattivazione servo | SRVO-408 |
+| SSO[4] | C_SVDISC | Arresto immediato e disattivazione servo | SRVO-409 |
+| SSO[5] | C_NTED | In T1/T2: arresto immediato e disattivazione servo | SRVO-410 |
+| SSO[6] | C_T1 | Selezione modalità T1 | – |
+| SSO[7] | C_T2 | Selezione modalità T2 | – |
 
 ### SSI (Safe System Input)
 Informazioni safety interne al robot dello stato del sistema:
-- SSI[3] Stato della catena di emergenza
-- SSI[6] Stato emergenza pannello/Teach Pendant
-- SSI[7] AUTO
-- SSI[8] T1
-- SSI[9] T2
-- SSI[10] MCC – alimentazione servo
+| Segnale | Nome | Funzione | ON | OFF |
+|---|---|---|---|---|
+| SSI[1] | SVOFF | Stato EGS1/EGS2 | Entrambi i circuiti chiusi | Almeno un circuito aperto |
+| SSI[2] | FENCE | Stato EAS1/EAS2 | Entrambi i circuiti chiusi | Almeno un circuito aperto |
+| SSI[3] | EXEMG | Emergenza esterna EES1/EES2 | Entrambi i circuiti chiusi | Almeno un circuito aperto o emergenza attiva |
+| SSI[4] | – | Non utilizzato | – | – |
+| SSI[5] | NTED | Abilitazione uomo presente (Deadman) | Circuiti NTED chiusi e Deadman correttamente premuto | Circuito NTED aperto, Deadman rilasciato o premuto troppo forte |
+| SSI[6] | OPEMG | Pulsanti di emergenza operatore e Teach Pendant | Entrambi rilasciati | Almeno uno premuto |
+| SSI[7] | AUTO | Modalità automatica | AUTO | Non AUTO |
+| SSI[8] | T1 | Modalità manuale T1 | T1 | Non T1 |
+| SSI[9] | T2 | Modalità manuale T2 | T2 | Non T2 |
+| SSI[10] | MCC | Alimentazione servo | Servo ON | Servo OFF |
+| SSI[11] | CSBP | Bypass CIP Safety | Bypass attivo | Bypass non attivo |
+| SSI[12] | POSSPD CHECK ENB | Controllo posizione/velocità DCS | Abilitato | Disabilitato |
+| SSI[13] | CONF_OK | Validità configurazione DCS | Configurazione valida | Configurazione disabilitata o non valida |
+| SSI[14] | F_IPAR_CRC | Controllo CRC PROFINET Safety | Valore diverso da zero | Valore zero |
 
 
 
