@@ -81,13 +81,18 @@ N.B.: la funzione di arresto associata si attiva quando SSO=OFF.
 Comandi al sistema:
 | Segnale | Nome | Funzione quando OFF | Allarme |
 |---|---|---|---|
-| SSO[1] | C_SVOFF | Decelerazione, arresto e disattivazione servo | SRVO-406 |
-| SSO[2] | C_FENCE | Arresto e disattivazione servo in modalità AUTO | SRVO-407 |
-| SSO[3] | C_EXEMG | Arresto immediato e disattivazione servo | SRVO-408 |
-| SSO[4] | C_SVDISC | Arresto immediato e disattivazione servo | SRVO-409 |
-| SSO[5] | C_NTED | In T1/T2: arresto immediato e disattivazione servo | SRVO-410 |
+| SSO[1] | C_SVOFF | Decelerazione, arresto e disalimentazione servo | SRVO-406 |
+| SSO[2] | C_FENCE | Decelerazione, arresto e disalimentazione servo (in modalità AUTO) | SRVO-407 |
+| SSO[3] | C_EXEMG | Disalimentazione servo e arresto immediato | SRVO-408 |
+| SSO[4] | C_SVDISC | Disalimentazione servo e arresto immediato | SRVO-409 |
+| SSO[5] | C_NTED | Disalimentazione servo e arresto immediato (in modalità T1/T2) | SRVO-410 |
 | SSO[6] | C_T1 | Selezione modalità T1 | – |
 | SSO[7] | C_T2 | Selezione modalità T2 | – |
+
+- solo SSO[6] ON: modalità T1
+- solo SSO[7] ON: modalità T2
+- SSO[6] e SSO[7] entrambi OFF: modalità AUTO
+- SSO[6] e SSO[7] entrambi ON: Invalid (SYST-037, SRVO-411) 
 
 ### SSI (Safe System Input)
 Informazioni safety interne al robot dello stato del sistema:
@@ -138,29 +143,29 @@ Per esempio SSO[2]=CSI[1] oppure CSO[1]=SSI[5] o ancora CSO[2]=CPC[1]
 
 # BACKUP INFO
 Questi file possono essere ricaricati solo con un CTRL start.
-- SYSCIPS.SV: include Safety I/O Size, Enable/Bypass setting, e quale interfaccia è configurata per CIP-Safety.
-- DCSIOC.SV: include la configurazione Safety I/O Connect.
-- SYSHOST.SV: include le principali informazioni Ethernet, come IP Address, Subnet Mask.
+- `SYSCIPS.SV`: include Safety I/O Size, Enable/Bypass setting, e quale interfaccia è configurata per CIP-Safety.
+- `DCSIOC.SV`: include la configurazione Safety I/O Connect.
+- `SYSHOST.SV`: include le principali informazioni Ethernet, come IP Address, Subnet Mask.
 
 
 
 
 # Corrispondenza Staubli-FANUC
-USIA CSI[1] SSO[3] Richiesta di arresto di emergenza cella
-USIB CSI[2] SSO[1] Richiesta arresto di protezione in manuale
-USIC CSI[3] SSO[1] Richiesta arresto di protezione in automatico
-USID CSI[4] SSO[1] Richiesta arresto di protezione in entrambi i modi
+- USIA CSI[1] SSO[3] Richiesta di arresto di emergenza cella
+- USIB CSI[2] SSO[1] Richiesta arresto di protezione in manuale
+- USIC CSI[3] SSO[1] Richiesta arresto di protezione in automatico
+- USID CSI[4] SSO[1] Richiesta arresto di protezione in entrambi i modi
 
-USOA CSO[1] Stato arresto di emergenza
-USOB CSO[2] SSI[7],SSI[8],SSI[9] Modalità manuale/automatica
-USOC CSO[3] SSI[10] Stato potenza servo
+- USOA CSO[1] Stato arresto di emergenza
+- USOB CSO[2] SSI[7],SSI[8],SSI[9] Modalità manuale/automatica
+- USOC CSO[3] SSI[10] Stato potenza servo
 
 
 
 
 
 # Configurazione Safety Ethernet/IP lato PLC Rockwell Automation
-Capitolo 11.2.3.1 GuardLofix safety PLC example using AOP. (Dual Check Safety - Operator's Manual [B-83184EN_14].pdf)
+**Capitolo 11.2.3.1**: GuardLofix safety PLC example using AOP. (Dual Check Safety - Operator's Manual [B-83184EN_14].pdf)
 
 
 
