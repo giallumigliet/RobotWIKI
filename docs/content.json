@@ -38,9 +38,10 @@
                 {
                     "id": "m-10id-12",
                     "markdown": null,
-                    "image": null,
+                    "image": "m-10id-12.jpg",
                     "files": [
-                        "m-10id-12.txt"
+                        "m-10id-12.txt",
+                        "m-10id12-datasheet.pdf"
                     ]
                 },
                 {
