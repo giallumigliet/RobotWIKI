@@ -25,18 +25,39 @@ Stacca pendant
 Se l'errore persiste più volte sarà necessario riavviare il controllore.
 
 
-## 2. Unrecognized symbol $
+
+## 2. Se rimane "Robot Emergency Circuit Opened" quando si passa da pendant al tappo
+
+Errore Hardware che può comparire quando viene scollegato il pendant. Può succedere su controllori CS9.
+
+Risoluzione:
+```text
+Riattaccare pendant
+↓
+Andare nella sezione ROBOT>Safety
+↓
+Premere SP2 Disconnect
+↓
+Stacca pendant
+↓
+Mettere tappo
+```
+Se l'errore persiste sarà necessario riavviare il controllore.
+
+
+
+## 3. Unrecognized symbol $
 Aggiungere ADDON relativo alla funzione non riconosciuta.
 
 
-## 3. I/O not linked...
+## 4. I/O not linked...
 Controllare:
 - variabili `dio`/`aio` non collegate da software;
 - configurazione I/O scheda;
 - collegamento fisico.
 
 
-## 4. I/O tutti con un ?????
+## 5. I/O tutti con un ?????
 Di solito è un problema di configurazione di scheda di rete.
 
 Da SYCON:
@@ -44,7 +65,7 @@ Da SYCON:
 - (se Ethernet/IP) verificare che l'indirizzo IP del robot nella scheda sia corretto.
 
 
-## 5. High temperature in Power supply or 24V2 feedback missing
+## 6. High temperature in Power supply or 24V2 feedback missing
 Verificare che il led verde **24V2** sul controllore sia acceso (24V2 è il feedback per i freni). 
 
 Se spento allora dovrebbe lampeggiare il modo regolare l'ultimo led arancione, il numero di blink corrisponde al codice errore.
